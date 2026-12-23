@@ -1,4 +1,4 @@
-# MicFlow Lite 2.4.1
+# MicFlow Lite
 
 Copyright (C) 2026 MicFlow contributors
 
@@ -10,7 +10,7 @@ particular purpose. See LICENSE for the full terms.
 
 Source, editable model weights, presets and build scripts for this release
 are available without charge at
-https://github.com/sditr0414/MicFlow/tree/v2.4.1
+https://github.com/sditr0414/MicFlow/tree/main
 
 The application uses PortAudio with the GPLv3 option of the Steinberg ASIO
 SDK. ASIO is a registered trademark of Steinberg Media Technologies GmbH.

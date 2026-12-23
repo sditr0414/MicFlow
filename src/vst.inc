@@ -226,7 +226,7 @@ struct Factory:IPluginFactory2{
  tresult queryInterface(const TUID id,void** p) override{
   *p=nullptr;if(memcmp(id,IPluginFactory2_iid,16)&&memcmp(id,IPluginFactory_iid,16)&&memcmp(id,FUnknown_iid,16))return kNoInterface;*p=this;return 0;}
  tresult getFactoryInfo(PFactoryInfo* p) override{*p=PFactoryInfo("MicFlow","","",0);return 0;}
- tresult getClassInfo2(int32 i,PClassInfo2* p) override{if(i)return kInvalidArgument;*p=PClassInfo2(cid,PClassInfo::kManyInstances,"Audio Module Class","MicFlow Lite",0,"Fx|Restoration","MicFlow","2.4.1","VST 3.8.0");return 0;}
+ tresult getClassInfo2(int32 i,PClassInfo2* p) override{if(i)return kInvalidArgument;*p=PClassInfo2(cid,PClassInfo::kManyInstances,"Audio Module Class","MicFlow Lite",0,"Fx|Restoration","MicFlow",MF_VERSION,"VST 3.8.0");return 0;}
  int32 countClasses() override{return 1;}
  tresult getClassInfo(int32 i,PClassInfo* p) override{if(i)return kInvalidArgument;
   *p=PClassInfo(cid,PClassInfo::kManyInstances,"Audio Module Class","MicFlow Lite");return 0;}

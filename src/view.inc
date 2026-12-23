@@ -230,7 +230,7 @@
  tresult attached(void* parent,FIDString type)override{
   if(hwnd||!IsWindow((HWND)parent)||isPlatformTypeSupported(type)!=kResultOk)return kResultFalse;
   ViewRect rc;getSize(&rc);
-  hwnd=CreateWindowExW(0,L"STATIC",L"MicFlow Lite 2.4.1",WS_CHILD|WS_TABSTOP|SS_NOTIFY|WS_CLIPSIBLINGS,
+  hwnd=CreateWindowExW(0,L"STATIC",MF_TITLE,WS_CHILD|WS_TABSTOP|SS_NOTIFY|WS_CLIPSIBLINGS,
     0,0,rc.right,rc.bottom,(HWND)parent,nullptr,self,nullptr);
   if(!hwnd)return kResultFalse;
   SetWindowLongPtrW(hwnd,GWLP_USERDATA,(LONG_PTR)this);

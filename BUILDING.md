@@ -7,7 +7,7 @@
 PowerShell에서 `gcc`, `g++`, `windres`가 실행되는지 확인한 뒤 저장소 루트에서 실행합니다. 아래 명령의 `python`은 PC 환경에 따라 `py -3`으로 바꿔도 됩니다.
 
 ```powershell
-git clone --branch v2.4.1 https://github.com/sditr0414/MicFlow.git
+git clone https://github.com/sditr0414/MicFlow.git
 Set-Location MicFlow
 python build.py
 python check.py
@@ -23,6 +23,12 @@ python check.py
 python build.py --panel-test
 python check.py --panel-test
 ```
+
+## 버전 관리
+
+배포일을 `YY.MM.DD`로 표기합니다. 예를 들어 2026년 12월 23일에 공개한 버전은 `26.12.23`, Git 태그는 `v26.12.23`입니다.
+
+평소 수정은 로컬 Git에서 관리합니다. 빌드나 테스트는 GitHub에 아무것도 올리지 않습니다. 공개 배포를 요청한 시점에만 `VERSION`과 README의 다운로드 링크를 갱신하고, 테스트한 커밋에 태그를 붙여 ZIP 두 개를 게시합니다. 기존 태그와 배포 파일은 유지합니다.
 
 ## 코드를 찾을 때
 

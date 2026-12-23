@@ -5,6 +5,8 @@ import subprocess
 import sys
 import tempfile
 
+from build import VERSION
+
 root = Path(__file__).resolve().parent
 build = root / "build"
 with tempfile.TemporaryDirectory(prefix="MicFlow-") as scratch:
@@ -17,7 +19,7 @@ with tempfile.TemporaryDirectory(prefix="MicFlow-") as scratch:
                        creationflags=subprocess.CREATE_NO_WINDOW)
         status = (Path(scratch) / "MicFlow/Lite24.check").read_text(encoding="utf-8")
         print(status)
-        required = ["active=0", "engine=1440 samples", "errors=0", "presets=7", "version=2.4.1"]
+        required = ["active=0", "engine=1440 samples", "errors=0", "presets=7", f"version={VERSION}"]
         if exe == binaries[0]:
             required += ["voiceRegistered=0", "profileEnabled=0"]
         if any(key not in status for key in required):
