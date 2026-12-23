@@ -1,4 +1,4 @@
-# MicFlow Lite 2.4
+# MicFlow Lite 2.4.1
 
 방송이나 통화 중에 마이크로 들어오는 타건음과 주변 말소리를 줄이고, 목소리의 톤과 음량을 다듬을 수 있습니다.
 
@@ -6,8 +6,8 @@
 
 | 사용 환경 | 다운로드 |
 | --- | --- |
-| 마이크와 출력 장치를 직접 선택해서 쓸 때 | [독립 실행 앱 · ZIP](https://github.com/sditr0414/MicFlow/releases/download/v2.4.0/MicFlow-Lite-2.4-Windows-x64.zip) |
-| Cantabile이나 녹음 프로그램의 마이크 트랙에 넣을 때 | [VST3 플러그인 · ZIP](https://github.com/sditr0414/MicFlow/releases/download/v2.4.0/MicFlow-Lite-2.4-VST3-x64.zip) |
+| ASIO 또는 Windows 오디오 장치를 직접 선택할 때 | [독립 실행 앱 · ZIP](https://github.com/sditr0414/MicFlow/releases/download/v2.4.1/MicFlow-Lite-2.4.1-Windows-x64.zip) |
+| Cantabile이나 녹음 프로그램의 마이크 트랙에 넣을 때 | [VST3 플러그인 · ZIP](https://github.com/sditr0414/MicFlow/releases/download/v2.4.1/MicFlow-Lite-2.4.1-VST3-x64.zip) |
 
 ![MicFlow의 효과 설정 화면. 소음 제거, 화자 집중, 마이크 보정 위치를 볼 수 있습니다.](micflow.png)
 
@@ -19,7 +19,17 @@
 2. **오디오 장치**에서 마이크가 연결된 입력 채널과 출력 장치를 고릅니다. 처음 소리를 확인할 때는 헤드폰을 권합니다.
 3. 오른쪽 위 **음소거 해제**를 누르고 말해 보세요. 새로 연결한 장치는 출력이 꺼진 상태로 시작합니다.
 
-**Discord에서 쓰려면** 오디오 인터페이스의 루프백이나 가상 오디오 케이블이 필요합니다. MicFlow가 가상 마이크를 자동으로 만들지는 않습니다. 가상 케이블을 쓴다면 아래처럼 연결하세요.
+### 오디오 인터페이스에서 ASIO를 쓸 때
+
+제조사 드라이버를 먼저 설치하고 MicFlow를 다시 엽니다. **오디오 장치**에서 이름 앞에 **ASIO**가 붙은 마이크 채널을 고르면 같은 장치의 출력 채널 쌍이 표시됩니다. 예를 들어 마이크를 2번에 연결하고 5·6번을 방송용으로 쓴다면 입력은 `Analogue 2`, 출력은 `Playback 5 + Playback 6`을 고릅니다. 채널 이름은 장치마다 다릅니다.
+
+### Discord로 소리 보내기
+
+ASIO를 쓴다면 오디오 인터페이스의 믹서에서 선택한 출력만 루프백으로 보내고, Discord 입력을 그 루프백으로 지정하세요. 상대방 소리까지 돌아가면 루프백에서 PC 재생음을 빼 주세요.
+
+Windows 가상 케이블을 쓴다면 MicFlow 입력과 출력 모두 **Windows**로 고르세요. ASIO 입력과 Windows 출력을 섞어 쓸 수는 없습니다.
+
+MicFlow는 가상 마이크를 설치하지 않습니다. 가상 케이블의 연결 예시는 아래와 같습니다.
 
 | MicFlow 출력 | Discord 입력 |
 | --- | --- |
@@ -38,3 +48,9 @@
 **효과 설정 → 소음 제거 → 녹음 설정 → 목소리**에서 녹음을 시작합니다. 마이크와의 거리를 유지한 채 작은 목소리로 읽고 **다음**을 누릅니다. 평소 목소리로 한 번 더 읽고 **녹음 종료 → 보정 적용**을 누른 뒤 **화자 집중**과 **화자 고정**을 켜세요.
 
 목소리 특징은 이 PC의 Windows 계정에 암호화해 저장합니다. 원본 녹음은 직접 WAV로 저장할 때만 파일로 남습니다.
+
+## 소스와 라이선스
+
+[빌드 및 테스트 방법](BUILDING.md) · [버전별 다운로드](https://github.com/sditr0414/MicFlow/releases)
+
+MicFlow Lite 2.4.1은 [GNU GPL 버전 3](LICENSE)으로 배포합니다. 외부 라이브러리의 저작권과 사용 조건은 [THIRD_PARTY.txt](THIRD_PARTY.txt)에 있습니다.

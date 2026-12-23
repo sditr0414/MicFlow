@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.bin binary
+*.vstpreset binary
+*.ico binary
+*.png binary
+third_party/** -text -diff -whitespace
+third_party/**/*.c diff=cpp
+third_party/**/*.h diff=cpp
+third_party/**/*.cpp diff=cpp
+third_party/rnnoise/src/rnnoise_data.c -diff

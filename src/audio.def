@@ -1,0 +1,16 @@
+EXPORTS
+    Pa_Initialize
+    Pa_Terminate
+    Pa_GetDeviceCount
+    Pa_GetDeviceInfo
+    Pa_GetHostApiInfo
+    PaAsio_GetInputChannelName
+    PaAsio_GetOutputChannelName
+    Pa_OpenStream
+    Pa_StartStream
+    Pa_StopStream
+    Pa_CloseStream
+    Pa_IsStreamActive
+    Pa_GetStreamInfo
+    Pa_GetErrorText
+    Pa_HostApiTypeIdToHostApiIndex
