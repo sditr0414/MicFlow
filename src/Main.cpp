@@ -1,4 +1,5 @@
 #define NOMINMAX
+#include "../build/release.h"
 #define MICFLOW_STUDIO 1
 #include "inc.h"
 #include "pluginterfaces/gui/iplugview.h"

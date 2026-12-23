@@ -1,3 +1,6 @@
 #include <windows.h>
+#define MF_FILENAME "MicFlow Lite.vst3"
+#define MF_FILE_TYPE VFT_DLL
+#include "fileversion.rcinc"
 101 ICON "Studio.ico"
 102 RCDATA "../assets/student.bin"

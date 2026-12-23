@@ -1,0 +1,24 @@
+#include "../build/release.h"
+
+1 VERSIONINFO
+FILEVERSION MF_FILE_VERSION
+PRODUCTVERSION MF_FILE_VERSION
+FILEOS VOS_NT_WINDOWS32
+FILETYPE MF_FILE_TYPE
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904B0"
+  BEGIN
+   VALUE "FileDescription", "MicFlow Lite"
+   VALUE "FileVersion", MF_VERSION
+   VALUE "ProductName", "MicFlow Lite"
+   VALUE "ProductVersion", MF_VERSION
+   VALUE "OriginalFilename", MF_FILENAME
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x0409, 1200
+ END
+END

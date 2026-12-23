@@ -228,7 +228,7 @@ void title(){
   editor->routeState=!stream?0:muted?2:1;editor->invalidate();
  }
  menus();
- Text t=L"MicFlow Lite 2.4.1    |    ";
+ Text t=MF_TITLE L"    |    ";
  if(stream){
   t+=muted?tr(L"Output muted",L"出力ミュート",L"출력 음소거"):tr(L"Live",L"動作中",L"실행 중");
   t+=L"    |    48 kHz   ·   "+std::to_wstring(current.block())+L"    |    ";
@@ -247,7 +247,7 @@ void report(){
  auto tone=engine->getTone();
  fprintf(file,"EQin=%.0f EQout=%.0f room=%.0f protect=%.0f\n",tone[6],tone[7],tone[8],engine->getParamNormalized(204));
  fprintf(file,"reverbAmount=%.1f%% softness=%.1f%%\n",tone[8]>.5?tone[9]:0.,tone[10]);
- fprintf(file,"version=2.4.1 focus=%d cpu=%s\n",int(engine->getParamNormalized(5)>.5),StudioDot::fast?"AVX2+FMA":"SSE2");
+ fprintf(file,"version=" MF_VERSION " focus=%d cpu=%s\n",int(engine->getParamNormalized(5)>.5),StudioDot::fast?"AVX2+FMA":"SSE2");
  fprintf(file,"profileEnabled=%d slots=%u\n",int(engine->meter.local.ui.enabled),engine->meter.local.ui.slots);
  fprintf(file,"voiceRegistered=%d lockEnabled=%d registeredActive=%d\n",int(engine->meter.local.ui.registered.available()),int(engine->getParamNormalized(11)>.5),int(engine->meter.speaker.load()==5));
  fprintf(file,"conversationGain=%d calibrated=%d\n",int(engine->getParamNormalized(191)>.5),int(engine->meter.gainReady.load()));fclose(file);
@@ -495,7 +495,7 @@ int run(PWSTR args){
  float scale=panelScale(desk,border);
  editor->setContentScaleFactor(std::max(.5f,scale));ViewRect sz;editor->getSize(&sz);
  int width=sz.right+border.right-border.left,height=sz.bottom+border.bottom-border.top;
- window=CreateWindowExW(0,wc.lpszClassName,L"MicFlow Lite 2.4.1",style,(desk.right+desk.left-width)/2,(desk.bottom+desk.top-height)/2,width,height,nullptr,menu,self,nullptr);
+ window=CreateWindowExW(0,wc.lpszClassName,MF_TITLE,style,(desk.right+desk.left-width)/2,(desk.bottom+desk.top-height)/2,width,height,nullptr,menu,self,nullptr);
  if(!window||editor->attached(window,"HWND")!=kResultOk)return 15;
  SendMessageW(window,WM_SETICON,ICON_SMALL,(LPARAM)smallIcon);
  SendMessageW(window,WM_SETICON,ICON_BIG,(LPARAM)bigIcon);
@@ -522,8 +522,8 @@ int WINAPI wWinMain(HINSTANCE h,HINSTANCE,PWSTR args,int){
   if(wcsstr(args,L"--check"))return 5;
   if(auto w=FindWindowW(L"MicFlowStudio16",nullptr)){
    wchar_t t[100]{};GetWindowTextW(w,t,100);
-   if(!wcsncmp(t,L"MicFlow Lite 2.4",16))PostMessageW(w,WM_COMMAND,3,0);
-   else MessageBoxW(nullptr,studio::tr(L"Exit the running version of MicFlow Studio from the tray first.",L"実行中の MicFlow Studio を終了してください。",L"트레이에서 기존 MicFlow Studio를 먼저 종료하세요."),L"MicFlow Lite 2.4.1",MB_OK|MB_ICONINFORMATION);
+   if(!wcsncmp(t,L"MicFlow Lite ",13))PostMessageW(w,WM_COMMAND,3,0);
+   else MessageBoxW(nullptr,studio::tr(L"Exit the running version of MicFlow Studio from the tray first.",L"実行中の MicFlow Studio を終了してください。",L"트레이에서 기존 MicFlow Studio를 먼저 종료하세요."),MF_TITLE,MB_OK|MB_ICONINFORMATION);
   }
   return 5;
  }
@@ -535,7 +535,7 @@ int WINAPI wWinMain(HINSTANCE h,HINSTANCE,PWSTR args,int){
  try{code=studio::run(args);}catch(...){code=20;}
  if(studio::audioLibrary)FreeLibrary(studio::audioLibrary);
  if(code&&!studio::offline){
-  auto msg=std::wstring(L"MicFlow Lite 2.4.1 · ")+std::to_wstring(code)+L"\n"+
+  auto msg=std::wstring(MF_TITLE L" · ")+std::to_wstring(code)+L"\n"+
    (code==12?L"Check Presets\\01 Broadcast.vstpreset":code==10?L"Check LOCALAPPDATA":L"Check model files, runtime and display settings.");
   if(!studio::startupError.empty()){
    int lang=readLanguage();

@@ -5,7 +5,7 @@ bool inTray=false;
 NOTIFYICONDATAW trayData(){
  NOTIFYICONDATAW n{};n.cbSize=sizeof n;n.hWnd=window;n.uID=1;
  n.uFlags=NIF_ICON|NIF_MESSAGE|NIF_TIP|NIF_SHOWTIP;n.uCallbackMessage=TrayEvent;n.hIcon=smallIcon;
- auto tip=std::wstring(L"MicFlow Lite 2.4.1 · ")+(!stream?tr(L"Disconnected",L"未接続",L"연결 안 됨"):muted?tr(L"Muted",L"ミュート",L"출력 음소거"):tr(L"Live",L"動作中",L"실행 중"));
+ auto tip=std::wstring(MF_TITLE L" · ")+(!stream?tr(L"Disconnected",L"未接続",L"연결 안 됨"):muted?tr(L"Muted",L"ミュート",L"출력 음소거"):tr(L"Live",L"動作中",L"실행 중"));
  if(engine&&editor&&editor->calibrating){
   int step=engine->meter.local.status();
   if(step>0&&step<=8)tip+=tr(L" · Recording",L" · 録音中",L" · 보정 녹음 중");

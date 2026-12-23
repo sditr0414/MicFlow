@@ -1,5 +1,6 @@
 """Build MicFlow Lite for 64-bit Windows. Only Python's standard library is needed."""
 import concurrent.futures
+from datetime import datetime
 import os
 from pathlib import Path
 import shutil
@@ -10,7 +11,9 @@ import zipfile
 ROOT = Path(__file__).resolve().parent
 BUILD = ROOT / 'build'
 VENDOR = ROOT / 'third_party'
-VERSION = '2.4.1'
+VERSION = (ROOT / 'VERSION').read_text(encoding='ascii').strip()
+if datetime.strptime(VERSION, '%y.%m.%d').strftime('%y.%m.%d') != VERSION:
+    raise ValueError('VERSION must be a release date in YY.MM.DD format')
 APP = BUILD / 'Windows'
 PLUGIN = BUILD / 'VST3'
 
@@ -62,6 +65,15 @@ def dsp():
     return [BUILD / 'fft.o', *parallel(compile_one, units)]
 
 
+def write_version():
+    # Windows uses three integer fields plus a revision. Strip leading zeros.
+    numbers = ','.join(str(int(n)) for n in VERSION.split('.'))
+    (BUILD / 'release.h').write_text(
+        f'#define MF_VERSION "{VERSION}"\n'
+        f'#define MF_TITLE L"MicFlow Lite {VERSION}"\n'
+        f'#define MF_FILE_VERSION {numbers},0\n', encoding='ascii')
+
+
 def target(plugin, objects, panel=False):
     res = BUILD / ('vst.res.o' if plugin else 'app.res.o')
     run('windres.exe', 'Plugin.rc' if plugin else 'Studio.rc', '-O', 'coff', '-o', res, cwd=ROOT / 'src')
@@ -86,7 +98,12 @@ def package(folder):
             shutil.copyfile(f, dest)
             files.append(dest.relative_to(folder).as_posix())
     for name in ['LICENSE', 'NOTICE.md', 'THIRD_PARTY.txt']:
-        shutil.copyfile(ROOT / name, folder / name)
+        if name == 'NOTICE.md':
+            notice = (ROOT / name).read_text(encoding='utf-8')
+            notice = notice.replace('/MicFlow/tree/main', f'/MicFlow/tree/v{VERSION}')
+            (folder / name).write_bytes(notice.encode('utf-8'))
+        else:
+            shutil.copyfile(ROOT / name, folder / name)
         files.append(name)
     archive = BUILD / f'MicFlow-Lite-{VERSION}-{folder.name}-x64.zip'
     with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
@@ -101,6 +118,7 @@ def main():
         sys.exit('Use x86_64-w64-mingw32 on Windows.')
     for folder in [APP, PLUGIN]:
         folder.mkdir(exist_ok=True, parents=True)
+    write_version()
     audio()
     objects = dsp()
     parallel(lambda plugin: target(plugin, objects), [False, True])

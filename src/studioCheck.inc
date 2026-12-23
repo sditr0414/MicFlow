@@ -231,6 +231,25 @@ int panelTest(){
  fprintf(log,"8 stages, activation, dials, extra sliders, reverb drag, reset, navigation OK\n");fflush(log);
  capturePanel(L"matched.bmp");
  readPreset(0);engine->setTone(originalTone());
+ // Exercise the waveform display with four seconds of synthetic audio only.
+ {
+  float x[128],left[128],right[128],*in[]={x},*out[]={left,right};
+  unsigned seed=27;
+  double phase=0;
+  for(int frame=0;frame<1500;frame++){
+   for(int i=0;i<128;i++){
+    double t=(frame*128+i)/48000.;
+    phase+=6.2831853*(133+18*sin(9*t)+11*sin(5*t))/48000.;
+    double level=std::max(0.,.45+.41*sin(6*t)+.34*cos(10*t)-.35*sin(2*t));
+    double syllable=level*std::pow(.5+.5*sin(t*26+sin(t*11)),1.7);
+    seed=seed*1664525u+1013904223u;
+    double noise=(int(seed>>16)-32768)/32768.;
+    x[i]=float(.12*syllable*(sin(phase)+.5*sin(2*phase)+.32*sin(5*phase))+.009*noise);
+   }
+   audio(in,out,128,nullptr,0,nullptr);
+  }
+  editor->scope.update(engine->monitor,true,true);
+ }
  capturePanel(L"simple.bmp");
  click(335,34);editor->openStage(6);
  click(91,495);editor->character(L'2');editor->character(L'5');editor->key(VK_RETURN);
@@ -240,12 +259,13 @@ int panelTest(){
  editor->write(ToneBase+9,.5);
  click(234,495);editor->key(VK_LEFT);if(engine->getTone()[10]!=49)return 139;
  click(820,620);if(engine->getTone()[10]!=50)return 140;
- auto originalPath=local;local=folder+L"reverbTest";
+ auto originalPath=local;local=folder+L"legacy181";
  if(GetFileAttributesW((local+L".state").c_str())!=INVALID_FILE_ATTRIBUTES){
   if(!readPreset(-2)||engine->getTone()[10]!=50||engine->altTone[10]!=50)return 144;
   fprintf(log,"1.8.1 state imported, reverb = %.1f dB / %.1f %%\n",engine->getTone()[9],engine->getTone()[10]);
   readPreset(0);engine->setTone(originalTone());
  }
+ local=originalPath+L".reverbTest";
  editor->write(ToneBase+9,.5);editor->write(ToneBase+10,.64);auto savedTone=engine->getTone();
  editor->compare(1);editor->write(ToneBase+9,.25);editor->write(ToneBase+10,.17);
  auto savedB=engine->getTone();if(!save())return 141;

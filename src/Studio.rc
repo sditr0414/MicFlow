@@ -1,4 +1,7 @@
 #include <windows.h>
+#define MF_FILENAME "MicFlowLite.exe"
+#define MF_FILE_TYPE VFT_APP
+#include "fileversion.rcinc"
 101 ICON "Studio.ico"
 200 DIALOGEX 0,0,332,190
 STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
