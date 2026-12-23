@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="162" height="46" viewBox="0 0 162 46" role="img" aria-label="Windows アプリをダウンロード（ZIP）">
+  <rect x=".5" y=".5" width="161" height="45" rx="8" fill="#1c201e" stroke="#52574e"/>
+  <path d="M26 14v12m-5-5 5 5 5-5 M18 27v4h16v-4" fill="none" stroke="#ff8847" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="96" y="28" text-anchor="middle" font-family="Segoe UI,Meiryo,Yu Gothic UI,Apple SD Gothic Neo,Noto Sans KR,sans-serif" font-weight="600" font-size="13" fill="#faf7ed">Windows アプリ</text>
+</svg>

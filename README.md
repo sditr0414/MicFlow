@@ -1,3 +1,7 @@
+<p align="center">
+  <strong>한국어</strong> &nbsp;·&nbsp; <a href="docs/en/README.md">English</a> &nbsp;·&nbsp; <a href="docs/ja/README.md">日本語</a>
+</p>
+
 <h1 align="center">
   <img src="docs/icon.png" width="38" height="38" align="absmiddle" alt="">
   MicFlow Lite
